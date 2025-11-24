@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Entidades HTML de Setas - Dark Mode Futurista</title>
+    <!-- Carrega Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Define a fonte e cores para o tema futurista -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+        
+        /* Cor de destaque neon */
+        :root {
+            --neon-color: #0ff; /* Ciano Neon */
+            --shadow-color: rgba(0, 255, 255, 0.7);
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .neon-text {
+            color: var(--neon-color);
+            text-shadow: 0 0 5px var(--shadow-color), 0 0 10px var(--shadow-color);
+        }
+
+        .card-glow {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            border: 1px solid var(--neon-color);
+            transition: all 0.3s ease;
+        }
+        
+        .card-glow:hover {
+            box-shadow: 0 0 25px var(--shadow-color), 0 0 40px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .arrow-symbol {
+            font-size: 3rem;
+            line-height: 1;
+            /* Efeito de brilho mais intenso na seta */
+            text-shadow: 0 0 10px #f0f, 0 0 20px #f0f, 0 0 30px #f0f; /* Magenta Neon */
+            color: #ff00ff;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Cabeçalho Futurista -->
+        <header class="text-center mb-12 border-b-2 border-neon-color pb-4">
+            <h1 class="text-4xl sm:text-6xl font-bold neon-text uppercase tracking-widest">
+                Catálogo ARC-009: Entidades de Setas
+            </h1>
+            <p class="mt-2 text-lg text-gray-400">
+                Data Stream de Referência de Componentes Visuais (D.S.R.C.V.)
+            </p>
+        </header>
+
+        <!-- Seção de Setas -->
+        <div id="arrow-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- JavaScript será usado para popular este contêiner -->
+
+        </div>
+
+        <!-- Rodapé Minimalista -->
+        <footer class="text-center mt-12 pt-4 border-t-2 border-gray-700">
+            <p class="text-sm text-gray-500">
+                Sistema de Geração de Entidades V1.0 | Protocolo Online
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Array de objetos contendo as entidades de setas
+        const arrowEntities = [
+            { direcao: "Direita", simbolo: "→", entidade: "&rarr;", unicode: "U+2192" },
+            { direcao: "Esquerda", simbolo: "←", entidade: "&larr;", unicode: "U+2190" },
+            { direcao: "Cima", simbolo: "↑", entidade: "&uarr;", unicode: "U+2191" },
+            { direcao: "Baixo", simbolo: "↓", entidade: "&darr;", unicode: "U+2193" },
+            
+            { direcao: "Dupla Direita", simbolo: "⇒", entidade: "&rArr;", unicode: "U+21D2" },
+            { direcao: "Dupla Esquerda", simbolo: "⇐", entidade: "&lArr;", unicode: "U+21D0" },
+            { direcao: "Dupla Cima", simbolo: "⇑", entidade: "&uArr;", unicode: "U+21D1" },
+            { direcao: "Dupla Baixo", simbolo: "⇓", entidade: "&dArr;", unicode: "U+21D3" },
+
+            // Setas adicionais para um catálogo mais completo
+            { direcao: "Direita Cima (Nordeste)", simbolo: "↗", entidade: "&nearr;", unicode: "U+2197" },
+            { direcao: "Esquerda Baixo (Sudoeste)", simbolo: "↙", entidade: "&swarr;", unicode: "U+2199" },
+            { direcao: "Gancho para a Esquerda", simbolo: "↩", entidade: "&hookleftarrow;", unicode: "U+21A9" },
+            { direcao: "Barra Inversa com Seta Esquerda", simbolo: "⤸", entidade: "&#x2938;", unicode: "U+2938" },
+
+            { direcao: "Seta Ondulada Direita", simbolo: "⇝", entidade: "&#8605;", unicode: "U+21DD" },
+            { direcao: "Seta de Volta (Loop)", simbolo: "↶", entidade: "&#8630;", unicode: "U+21B6" },
+            { direcao: "Três Flechas Direita", simbolo: "⋙", entidade: "&GT;", unicode: "U+22DB" },
+            { direcao: "Flecha Horizontal de Três Pontas", simbolo: "⇋", entidade: "&#8651;", unicode: "U+21CC" }
+        ];
+
+        const gridContainer = document.getElementById('arrow-grid');
+
+        // Função para criar o HTML de cada card de seta
+        function createArrowCard(arrow) {
+            
+            // CORREÇÃO: Escapa o caractere '&' no código da entidade para que ele seja exibido como texto literal
+            const escapedEntity = arrow.entidade.replace(/&/g, '&amp;');
+
+            // Estrutura do card com classes Tailwind para o visual futurista (dark mode)
+            const cardHtml = `
+                <div class="bg-gray-800 p-6 rounded-lg card-glow flex flex-col items-center text-center">
+                    
+                    <!-- Símbolo da Seta em destaque -->
+                    <div class="arrow-symbol mb-4">
+                        ${arrow.simbolo}
+                    </div>
+
+                    <!-- Nome da Direção -->
+                    <h2 class="text-xl font-semibold neon-text mb-4 uppercase tracking-wider">
+                        ${arrow.direcao}
+                    </h2>
+                    
+                    <!-- Detalhes em formato de painel de dados -->
+                    <div class="w-full text-left space-y-2 text-sm">
+                        <div class="flex justify-between border-b border-gray-700 pb-1">
+                            <span class="text-gray-400">Símbolo:</span>
+                            <code class="text-yellow-400">${arrow.simbolo}</code>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-700 pb-1">
+                            <span class="text-gray-400">Entidade HTML:</span>
+                            <!-- Usa a entidade escapada aqui -->
+                            <code class="text-green-400 break-all">${escapedEntity}</code>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Código Unicode:</span>
+                            <code class="text-indigo-400">${arrow.unicode}</code>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return cardHtml;
+        }
+
+        // Renderiza todas as setas no grid
+        arrowEntities.forEach(arrow => {
+            gridContainer.innerHTML += createArrowCard(arrow);
+        });
+        
+    </script>
+</body>
+</html>
